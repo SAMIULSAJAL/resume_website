@@ -22,7 +22,7 @@
   <title>Samiul Hossain Sajal — Condensed Matter Physicist</title>
   <script>document.documentElement.classList.add("js");</script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-  <link rel="stylesheet" href="css/portfolio.css?v=23">
+  <link rel="stylesheet" href="css/portfolio.css?v=30">
   <script src="js/portfolio.js?v=6" defer></script>
 </head>
 <body>
@@ -97,7 +97,6 @@
             <p class="institution">Materials Data Science and Informatics (IAS-9) · Forschungszentrum Jülich</p>
             <h3>Automated segmentation and tracking of grain growth in TEM data</h3>
             <p class="research-lead"><strong>The in situ TEM videos contain hundreds to thousands of frames, making manual annotation and identity tracking slow and impractical.</strong> I am developing a pipeline that moves from single-frame segmentation to persistent grain identities so researchers can quantify area, morphology, boundary motion, and grain growth over time.</p>
-            <p class="research-contribution"><strong>My contribution</strong><span>Design and implementation of the segmentation-to-tracking workflow, from grain-mask generation to persistent identity assignment across TEM frames.</span></p>
           </header>
 
           <div class="ias-stage-flow" aria-label="Research process from segmentation to tracking">
@@ -105,9 +104,15 @@
               <div class="ias-stage-copy">
                 <span>Step 01 · Single frame</span>
                 <h4>Grain segmentation</h4>
-                <p>Convert difficult and changing microscopy contrast into grain-level masks that establish the objects to be tracked.</p>
-                <ul class="method-list method-list-prominent" aria-label="Segmentation methods">
-                  <li>In situ TEM</li><li>Instance segmentation</li><li>SAM · SAM2 · SAM3</li><li>Prompt-based segmentation</li><li>MatSAM</li><li>U-Net</li><li>EBSD data exploration</li>
+                <p>I started with a two-stage plan: segment grains in each TEM frame, then match the masks across frames.</p>
+                <ul class="ias-stage-list">
+                  <li>Tested a pretrained U-Net on real TEM images.</li>
+                  <li>Tuned post-processing to clean up grain boundaries.</li>
+                  <li>Compared SAM, SAM2, SAM3, and MedSAM on TEM images.</li>
+                  <li>Trained U-Net on simulated images with ground-truth labels.</li>
+                  <li>Used MedSAM-generated grain boundaries as pseudo-labels for experimental TEM images.</li>
+                  <li>Compared U-Net performance across different ratios of simulated and experimental images.</li>
+                  <li>Found that inconsistent masks disrupted frame-to-frame matching.</li>
                 </ul>
               </div>
               <figure class="research-demo">
@@ -120,10 +125,18 @@
               <div class="ias-stage-copy">
                 <span>Step 02 · Time series</span>
                 <h4>Video object tracking</h4>
-                <p>Preserve each grain’s identity through boundary motion, growth, shrinkage, and changing neighbours, so its evolution can be quantified.</p>
-                <ul class="method-list method-list-prominent" aria-label="Tracking methods">
-                  <li>Video object tracking</li><li>Persistent IDs</li><li>Hungarian algorithm</li><li>SAM2 · SAM3 video segmentation</li><li>Prompt-based segmentation</li><li>PyTorch · OpenCV</li>
+                <p>I moved to video models to follow grains across frames. I tested SAM2 and SAM3, and SAM3 tracked grains well in the thermally induced TEM sequence.</p>
+                <p class="ias-app-highlight"><strong>I built a browser-based Gradio app</strong> and integrated the <strong>Helmholtz Model Zoo API</strong> to run SAM3 on a remote GPU.</p>
+                <ul class="ias-stage-list">
+                  <li>Tested Hungarian matching to link grains across frames.</li>
+                  <li>Built a mask-selection pipeline using overlap, area, and centroid consistency.</li>
+                  <li>Added include and exclude points to refine grain selection.</li>
+                  <li>Added mask previews before submitting a tracking job.</li>
+                  <li>Enabled forward and backward tracking over selected frames.</li>
+                  <li>Mapped results back to the original TEM frames.</li>
+                  <li>Manually annotated grains across frames to evaluate tracking.</li>
                 </ul>
+                <p><strong>Grain-growth analysis.</strong> I tested the von Neumann–Mullins law on our TEM dataset by comparing grain area change rates with the number of grain sides. Analysis of the dataset is ongoing.</p>
               </div>
               <figure class="research-demo research-demo-motion">
                 <img src="images/research_experience/tem-grain-tracking-illustration.png" alt="Conceptual TEM-style frame with five segmented grains, bounding boxes, and persistent tracking identifiers" loading="lazy">
